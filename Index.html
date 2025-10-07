@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ItalianKitchen VANSAN - いつもの日常に、本格イタリアンの彩りを。</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        /* テーマカラー */
+        .theme-bg-main { background-color: #b91c1c; } /* red-700 */
+        .theme-text-main { color: #b91c1c; }
+        .theme-bg-accent { background-color: #f59e0b; } /* amber-500 */
+        .theme-text-accent { color: #f59e0b; }
+        .theme-bg-light { background-color: #f9fafb; } /* gray-50 */
+
+        #hero-section {
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1s ease-in-out;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #b91c1c; /* main color */
+            animation: spin 1s ease infinite;
+        }
+        .image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 66.66%; /* 3:2 aspect ratio */
+            background-color: #e5e7eb; /* gray-200 */
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+         #hero-section .image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding-top: 0;
+            border-radius: 0;
+        }
+        .image-container .spinner-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- ヘッダー -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold theme-text-main font-display">VANSAN</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#concept" class="text-gray-600 hover:theme-text-main">コンセプト</a>
+                <a href="#menu" class="text-gray-600 hover:theme-text-main">メニュー</a>
+                <a href="#gallery" class="text-gray-600 hover:theme-text-main">ギャラリー</a>
+                <a href="#faq" class="text-gray-600 hover:theme-text-main">Q&A</a>
+                <a href="#info" class="text-gray-600 hover:theme-text-main">店舗情報</a>
+            </div>
+             <button id="mobile-menu-button" class="md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+             <a href="#concept" class="block py-2 text-gray-600 hover:theme-text-main">コンセプト</a>
+             <a href="#menu" class="block py-2 text-gray-600 hover:theme-text-main">メニュー</a>
+             <a href="#gallery" class="block py-2 text-gray-600 hover:theme-text-main">ギャラリー</a>
+             <a href="#faq" class="block py-2 text-gray-600 hover:theme-text-main">Q&A</a>
+             <a href="#info" class="block py-2 text-gray-600 hover:theme-text-main">店舗情報</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーローセクション -->
+        <section id="hero-section" class="h-screen flex items-center justify-center text-white relative bg-gray-800">
+             <div id="hero-bg-container" class="image-container">
+                <div class="spinner-wrapper"><div class="spinner"></div></div>
+            </div>
+            <div class="absolute inset-0 bg-black opacity-50"></div>
+            <div class="text-center z-10 p-4">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4 font-display">いつもの日常に、本格イタリアンの彩りを。</h1>
+                <p class="text-xl md:text-2xl">気軽に楽しむ、ちょっと特別な時間</p>
+            </div>
+        </section>
+
+        <!-- コンセプトセクション -->
+        <section id="concept" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="md:flex md:items-center md:space-x-12">
+                    <div class="md:w-1/2">
+                        <div id="concept-img-container" class="image-container mb-8 md:mb-0">
+                            <div class="spinner-wrapper"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-4 theme-text-main font-display">Your "Third Place"</h2>
+                        <p class="text-gray-600 leading-relaxed">
+                            VANSANは、ただ食事をするだけの場所ではありません。
+                            家でも職場でもない、あなたが心からリラックスできる「第3の場所」でありたい。
+                            友人との語らい、恋人との大切な時間、時には一人でゆっくりと。
+                            本格的なイタリアンをカジュアルな雰囲気で楽しみながら、日常に新たな彩りを加える。そんな空間を提供します。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- メニューセクション -->
+        <section id="menu" class="py-20 theme-bg-light">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12 theme-text-main font-display">Our Signature Menu</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- 商品1 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div id="menu-1-img-container" class="image-container">
+                            <div class="spinner-wrapper"><div class="spinner"></div></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 font-display">乗せ放題！釜揚げシラスのペペロンチーノ</h3>
+                            <p class="text-gray-600">お客様が「ストップ！」と言うまで乗せ続ける名物パスタ。シラスの塩気と旨味が、ニンニク香るオイルソースと絶妙に絡み合います。</p>
+                        </div>
+                    </div>
+                    <!-- 商品2 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div id="menu-2-img-container" class="image-container">
+                           <div class="spinner-wrapper"><div class="spinner"></div></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 font-display">とろけるブッラータチーズのマルゲリータ</h3>
+                            <p class="text-gray-600">ナイフを入れた瞬間、クリームがとろけ出す新鮮なブッラータを丸ごと。トマトの酸味とミルキーなチーズの共演をお楽しみください。</p>
+                        </div>
+                    </div>
+                    <!-- 商品3 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div id="menu-3-img-container" class="image-container">
+                            <div class="spinner-wrapper"><div class="spinner"></div></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 font-display">自家製ティラミス</h3>
+                            <p class="text-gray-600">マスカルポーネを贅沢に使った、口溶けなめらかな逸品。エスプレッソのほろ苦さが香る、大人のためのデザートです。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ギャラリーセクション -->
+        <section id="gallery" class="py-20">
+             <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12 theme-text-main font-display">Atmosphere</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                         <div id="gallery-1-img-container" class="image-container">
+                            <div class="spinner-wrapper"><div class="spinner"></div></div>
+                        </div>
+                        <div class="p-4"><p class="text-center font-semibold">賑わいと寛ぎの空間</p></div>
+                    </div>
+                     <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div id="gallery-2-img-container" class="image-container">
+                           <div class="spinner-wrapper"><div class="spinner"></div></div>
+                        </div>
+                         <div class="p-4"><p class="text-center font-semibold">職人の手仕事</p></div>
+                    </div>
+                     <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div id="gallery-3-img-container" class="image-container">
+                            <div class="spinner-wrapper"><div class="spinner"></div></div>
+                        </div>
+                         <div class="p-4"><p class="text-center font-semibold">仲間と囲む食卓</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- よくある質問 (Q&A) -->
+        <section id="faq" class="py-20 theme-bg-light">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="text-3xl font-bold text-center mb-12 theme-text-main font-display">Q & A</h2>
+                <div class="space-y-4">
+                    <!-- Q1 -->
+                    <div class="faq-item bg-white rounded-lg shadow-md">
+                        <button class="faq-question w-full flex justify-between items-center p-6 text-left">
+                            <span class="text-lg font-semibold">予約は必要ですか？</span>
+                            <svg class="w-6 h-6 transform transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div class="faq-answer hidden p-6 pt-0">
+                            <p class="text-gray-600">予約なしでもご来店いただけますが、週末やディナータイムは混み合うことがございます。事前にお電話またはウェブサイトからご予約いただくと、スムーズにご案内できます。</p>
+                        </div>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="faq-item bg-white rounded-lg shadow-md">
+                        <button class="faq-question w-full flex justify-between items-center p-6 text-left">
+                            <span class="text-lg font-semibold">子ども連れでも大丈夫ですか？</span>
+                            <svg class="w-6 h-6 transform transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div class="faq-answer hidden p-6 pt-0">
+                            <p class="text-gray-600">はい、大歓迎です。当店ではお子様用の椅子やカトラリーもご用意しております。ご家族皆様でのお食事をお楽しみください。</p>
+                        </div>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="faq-item bg-white rounded-lg shadow-md">
+                        <button class="faq-question w-full flex justify-between items-center p-6 text-left">
+                            <span class="text-lg font-semibold">記念日やお祝いでの利用はできますか？</span>
+                            <svg class="w-6 h-6 transform transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div class="faq-answer hidden p-6 pt-0">
+                             <p class="text-gray-600">はい、承っております。デザートプレートにメッセージをお入れするサービスなどもございますので、ご予約の際にスタッフまでお気軽にご相談ください。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 店舗情報セクション -->
+        <section id="info" class="py-20">
+            <div class="container mx-auto px-6">
+                 <h2 class="text-3xl font-bold text-center mb-12 theme-text-main font-display">Information</h2>
+                 <div class="md:flex md:space-x-12 bg-white p-8 rounded-lg shadow-lg">
+                    <div class="md:w-1/2 mb-8 md:mb-0">
+                        <h3 class="text-2xl font-bold mb-4 font-display">ItalianKitchen VANSAN 恵比寿店</h3>
+                        <div class="space-y-3 text-gray-600">
+                           <p><strong>住所:</strong> 東京都渋谷区恵比寿1-22-23</p>
+                           <p><strong>営業時間:</strong> Lunch: 11:30 - 15:00 / Dinner: 17:00 - 23:00</p>
+                           <p><strong>電話番号:</strong> 03-5432-1000</p>
+                           <p><strong>アクセス:</strong> JR恵比寿駅 東口より徒歩5分</p>
+                        </div>
+                    </div>
+                     <div class="md:w-1/2">
+                         <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.972202613043!2d139.7107183152581!3d35.6529399802011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b404d33b137%3A0x65c28591ae2b3805!2z44CSMTUwLTAwMTMg5p2x5Lqs6YO95riL6LC35Yy65oG15q-U77yR5LiB55uu77yS77yS4oiS77yT!5e0!3m2!1sja!2sjp!4v1678886400001!5m2!1sja!2sjp" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="theme-bg-main text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; <span id="current-year"></span> ItalianKitchen VANSAN All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Mobile Menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            const icon = question.querySelector('svg');
+            question.addEventListener('click', () => {
+                const isVisible = !answer.classList.contains('hidden');
+                document.querySelectorAll('.faq-answer').forEach(ans => ans.classList.add('hidden'));
+                document.querySelectorAll('.faq-question svg').forEach(ic => ic.classList.remove('rotate-180'));
+                if(!isVisible){
+                    answer.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // Footer Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Image Generation
+        const imageGenerationInfo = [
+            {
+                id: 'hero-bg-container',
+                prompt: 'A stylish and cozy Italian restaurant interior at dusk. Warm lighting, a beautifully set table with a bottle of wine and two glasses in the foreground. The background is softly blurred, showing other guests enjoying their meal. Photorealistic, welcoming atmosphere.',
+                isBackground: true,
+            },
+            {
+                id: 'concept-img-container',
+                prompt: 'A group of diverse friends in their late 20s and 30s laughing and sharing a large pizza at a rustic wooden table in a modern Italian restaurant. Natural light from a window. Shows connection and everyday joy. Lifestyle photography.',
+            },
+            {
+                id: 'menu-1-img-container',
+                prompt: 'A dramatic, high-angle shot of a chef generously piling whitebait (shirasu) onto a steaming plate of peperoncino pasta. The action is frozen, capturing the moment. Food photography, dynamic and appetizing.',
+            },
+            {
+                id: 'menu-2-img-container',
+                prompt: 'A close-up shot of a Margherita pizza with a whole burrata cheese in the center, just cut open to reveal the creamy inside. Fresh basil leaves and vibrant tomato sauce. Macro food photography, mouth-watering.',
+            },
+             {
+                id: 'menu-3-img-container',
+                prompt: "A beautifully presented slice of homemade tiramisu on a dark slate plate, dusted with cocoa powder. A cup of espresso sits beside it. Elegant dessert photography, sophisticated and delicious.",
+            },
+            {
+                id: 'gallery-1-img-container',
+                prompt: 'Wide shot of the interior of a trendy Italian restaurant. A mix of industrial and rustic decor, with exposed brick, warm wood, and pendant lighting. Customers are blurred in the background. Architectural interior shot.',
+            },
+            {
+                id: 'gallery-2-img-container',
+                prompt: "A chef's hands, lightly dusted with flour, skillfully tossing pizza dough in the air. A brick pizza oven with a warm glow is visible in the background. Action shot, captures craftsmanship.",
+            },
+            {
+                id: 'gallery-3-img-container',
+                prompt: 'Overhead shot of a table filled with various Italian dishes: pasta, pizza, appetizers, and colorful cocktails. Four hands are reaching in to share the food. Represents a vibrant, communal dining experience. Flat lay food photography.',
+            }
+        ];
+
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${apiKey}`;
+
+        async function generateAndDisplayImage(containerId, prompt, isBackground = false) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const spinner = container.querySelector('.spinner-wrapper');
+            spinner.style.display = 'flex';
+            
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { responseModalities: ['TEXT', 'IMAGE'] },
+                };
+            
+                let response;
+                let delay = 1000;
+                for (let i = 0; i < 5; i++) {
+                     response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) break;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+
+                if (!response.ok) throw new Error(`API request failed: ${response.status}`);
+
+                const result = await response.json();
+                const base64Data = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+
+                if (base64Data) {
+                    const imageUrl = `data:image/png;base64,${base64Data}`;
+                    if(isBackground) {
+                        document.getElementById('hero-section').style.backgroundImage = `url(${imageUrl})`;
+                    } else {
+                        const img = document.createElement('img');
+                        img.src = imageUrl;
+                        img.alt = prompt.substring(0, 50);
+                        img.onload = () => container.appendChild(img);
+                    }
+                } else {
+                    throw new Error('No image data in response');
+                }
+            } catch (error) {
+                console.error(`Error for ${containerId}:`, error);
+                const placeholder = document.createElement('div');
+                placeholder.className = 'w-full h-full flex items-center justify-center bg-gray-300 text-gray-500';
+                placeholder.textContent = '画像読込失敗';
+                if(!isBackground) container.appendChild(placeholder);
+            } finally {
+                spinner.style.display = 'none';
+            }
+        }
+
+        async function processImagesSequentially() {
+            for (const imageInfo of imageGenerationInfo) {
+                await generateAndDisplayImage(imageInfo.id, imageInfo.prompt, imageInfo.isBackground);
+            }
+        }
+        
+        processImagesSequentially();
+    });
+    </script>
+</body>
+</html>
+
